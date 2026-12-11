@@ -155,29 +155,29 @@ A taxa utilizada é informada no rodapé do aplicativo, permitindo que o usuári
 
 ### Aplicação Assistente Financeiro Horizonte
 
-**04 — Consulta de gastos por período**
+**04 — Consulta de Gastos por Período**
 
 ![Gastos por período](docs/prints/04-gastos-periodo.png)
 
-**05 — Consulta de saldo**
+**05 — Consulta de Saldo**
 
 ![Saldo da conta](docs/prints/05-app-saldo.png)
 
-**06 — Consulta de gastos por categoria**
+**06 — Consulta de Gastos por Categoria**
 
 ![Gastos por categoria](docs/prints/06-app-categorias.png)
 
-**07 — Explicação sobre integração financeira no Brasil**
+**07 — Explicação sobre Integração Financeira no Brasil**
 
 ![Integração financeira no Brasil](docs/prints/07-app-brasil.png)
 
-**08 — Aplicação em dispositivo móvel**
+**08 — Aplicação em Dispositivo Móvel**
 
 ![Aplicação em celular](docs/prints/08-app-celular.png)
 
-**09 — Consulta de gastos mensais e maiores despesas**
+**09 — Consulta de Maiores Despesas**
 
-![Gastos mensais e maiores despesas](docs/prints/09-app-meses-maiores.png)
+![Consulta de Maiores Despesas](docs/prints/09-app-meses-maiores.png)
 ## 9. Especificação e desenvolvimento
 
 O projeto foi desenvolvido a partir da especificação proposta no desafio da DIO, utilizando o Lovable para construir a interface conversacional.
