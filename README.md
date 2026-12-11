@@ -135,7 +135,7 @@ A cotação é fixa e utilizada exclusivamente para fins didáticos. Não repres
 
 A taxa utilizada é informada no rodapé do aplicativo, permitindo que o usuário compreenda a referência utilizada nos cálculos.
 
-## 8. Capturas de tela
+## 8. Capturas de Tela
 
 ### Integração Pluggy
 
