@@ -137,30 +137,47 @@ A taxa utilizada é informada no rodapé do aplicativo, permitindo que o usuári
 
 ## 8. Capturas de tela
 
-As imagens abaixo documentam o funcionamento do projeto e as evidências obtidas durante o desenvolvimento.
+### Integração Pluggy
 
-### 8.1. Configuração e consultas MCP
+**01 — Conexão Pluggy (Item)**
 
-![Configuração Pluggy](docs/prints/01-pluggy-item.png)
+![Conexão Pluggy](docs/prints/01-pluggy-item.png)
 
-![Consulta Plaid Sandbox](docs/prints/03-plaid-contas.png)
+**02 — Funcionamento do Pluggy no Brasil**
 
-### 8.2. Consultas e análises financeiras
+![Pluggy no Brasil](docs/prints/02-pluggy-brasil.png)
 
-![Gastos por categoria](docs/prints/04A-gastos-categoria.png)
+### Integração Plaid
 
-![Gastos por período](docs/prints/04B-gastos-periodo.png)
+**03 — Consulta de contas Plaid Sandbox**
 
-![Maiores despesas](docs/prints/04C-maiores-despesas.png)
+![Contas Plaid](docs/prints/03-plaid-contas.png)
 
-### 8.3. Aplicativo publicado
+### Aplicação Assistente Financeiro Horizonte
 
-![Resumo financeiro](docs/prints/05-app-saldo.png)
+**04 — Consulta de gastos por período**
 
-![Categorias financeiras](docs/prints/06-app-categorias.png)
+![Gastos por período](docs/prints/04-gastos-periodo.png)
 
-![Interface do aplicativo](docs/prints/07-app-brasil.png)
+**05 — Consulta de saldo**
 
+![Saldo da conta](docs/prints/05-app-saldo.png)
+
+**06 — Consulta de gastos por categoria**
+
+![Gastos por categoria](docs/prints/06-app-categorias.png)
+
+**07 — Explicação sobre integração financeira no Brasil**
+
+![Integração financeira no Brasil](docs/prints/07-app-brasil.png)
+
+**08 — Aplicação em dispositivo móvel**
+
+![Aplicação em celular](docs/prints/08-app-celular.png)
+
+**09 — Consulta de gastos mensais e maiores despesas**
+
+![Gastos mensais e maiores despesas](docs/prints/09-app-meses-maiores.png)
 ## 9. Especificação e desenvolvimento
 
 O projeto foi desenvolvido a partir da especificação proposta no desafio da DIO, utilizando o Lovable para construir a interface conversacional.
