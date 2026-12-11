@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Chat answers are computed by pure functions in `src/lib/assistente/` (`calculos.ts` numbers, `formato.ts` formatting, `responder.ts` intent + answer). Why: must be testable without UI or network; tests in `src/test/assistente.test.ts`.
+- Owner-chosen values (bank name, exchange rate with source/date, Pluggy links, suggestions) live only in `src/lib/assistente/config.ts`. Why: one place to change them.
+- `responder()` returns structured data (text, table, links, origem); money cells are `{ valor }` in USD and the UI renders USD + BRL. Why: keeps formatting consistent and every answer carrying its "Origem:" line.
+- No server functions, external APIs or AI calls in this stage. Why: stage 1 is fully local by spec.
