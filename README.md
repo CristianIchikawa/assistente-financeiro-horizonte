@@ -6,7 +6,7 @@ O projeto simula um assistente integrado ao aplicativo de um banco fictício, pe
 
 > **Aviso:** Este aplicativo utiliza dados fictícios exclusivamente para fins educacionais. Não representa uma conta bancária real.
 
-## 1. Objetivo do projeto
+## 1. Objetivo do Projeto
 
 O objetivo é demonstrar como um assistente financeiro pode ser disponibilizado no ambiente em que o cliente já realiza suas atividades bancárias, facilitando o acesso a informações sobre saldo, entradas, despesas e movimentações.
 
@@ -28,7 +28,7 @@ O assistente permite consultar:
 
 As respostas são apresentadas em português simples, com tabelas quando necessário e indicação da origem dos dados.
 
-## 3. Tecnologias utilizadas
+## 3. Tecnologias Utilizadas
 
 - **Lovable:** desenvolvimento da interface e publicação do aplicativo.
 - **GitHub:** versionamento e armazenamento do código-fonte.
@@ -37,7 +37,7 @@ As respostas são apresentadas em português simples, com tabelas quando necess�
 - **Pluggy MCP:** acesso à documentação técnica da Pluggy durante o desenvolvimento.
 - **JSON:** armazenamento local dos dados utilizados pelo assistente.
 
-## 4. Origem dos dados e funcionamento
+## 4. Origem dos Dados e Funcionamento
 
 Os dados financeiros utilizados no aplicativo têm como referência o ambiente Sandbox da Plaid, utilizando o perfil de teste `user_yuppie`.
 
@@ -58,7 +58,7 @@ As principais origens utilizadas como referência são:
 
 **Importante:** os endpoints representam a origem das informações utilizadas na preparação dos dados. Eles não são consultados diretamente pelo chat durante sua execução.
 
-## 5. Configuração dos servidores MCP
+## 5. Configuração dos Servidores MCP
 
 Durante o desenvolvimento, foram explorados dois servidores MCP, utilizando o Codex como ambiente de trabalho.
 
@@ -92,7 +92,7 @@ As credenciais devem permanecer em configurações locais e variáveis de ambien
 
 Documentação oficial: https://plaid.com/docs/sandbox/
 
-### 5.3. Fluxo de funcionamento
+### 5.3. Fluxo de Funcionamento
 
 O fluxo conceitual do projeto é:
 
@@ -105,7 +105,7 @@ O fluxo conceitual do projeto é:
 
 A Pluggy entra como referência para compreender como uma solução equivalente poderia funcionar utilizando instituições financeiras brasileiras e os conceitos de Open Finance.
 
-## 6. Como funcionaria no Brasil?
+## 6. Como Funcionaria no Brasil?
 
 Em uma implementação real, um aplicativo poderia utilizar a Pluggy para se comunicar com instituições financeiras.
 
@@ -119,7 +119,7 @@ Referências:
 
 Este projeto utiliza dados fictícios da Plaid Sandbox, que funciona como um ambiente de testes. Em produção, o Open Finance brasileiro exige consentimento do cliente e mecanismos adequados de segurança.
 
-## 7. Melhoria implementada: conversão para reais
+## 7. Melhoria Implementada: Conversão para Reais
 
 Uma das melhorias incorporadas ao projeto foi a apresentação dos valores financeiros em duas moedas: dólar americano (USD) e real brasileiro (BRL).
 
@@ -197,7 +197,7 @@ Durante o desenvolvimento, foram trabalhados os seguintes pontos:
 
 A especificação original utilizada na construção do aplicativo pode ser consultada em `docs/ESPECIFICACAO.md`.
 
-## 10. Como executar localmente
+## 10. Como Executar Localmente
 
 Para executar o projeto em ambiente local, é necessário ter Node.js e npm instalados.
 
@@ -227,7 +227,7 @@ npm run dev
 
 O aplicativo ficará disponível no endereço local informado pelo terminal.
 
-## 11. Escopo e limitações
+## 11. Escopo e Limitações
 
 Esta versão corresponde à Etapa 1 da proposta.
 
