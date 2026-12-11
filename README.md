@@ -177,7 +177,7 @@ A taxa utilizada é informada no rodapé do aplicativo, permitindo que o usuári
 
 **09 — Consulta de Maiores Despesas**
 
-![Consulta de Maiores Despesas](docs/prints/09-app-meses-maiores.png)
+![Consulta de Maiores Despesas](docs/prints/10-app-maiores-gastos.png)
 ## 9. Especificação e desenvolvimento
 
 O projeto foi desenvolvido a partir da especificação proposta no desafio da DIO, utilizando o Lovable para construir a interface conversacional.
