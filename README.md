@@ -175,7 +175,11 @@ A taxa utilizada é informada no rodapé do aplicativo, permitindo que o usuári
 
 ![Aplicação em celular](docs/prints/08-app-celular.png)
 
-**09 — Consulta de Maiores Despesas**
+**09 — Consulta de Gastos por Mês**
+
+![Gastos por mês](docs/prints/09-app-gastos-mes.png)
+
+**10 — Consulta de Maiores Despesas**
 
 ![Consulta de Maiores Despesas](docs/prints/10-app-maiores-gastos.png)
 ## 9. Especificação e desenvolvimento
