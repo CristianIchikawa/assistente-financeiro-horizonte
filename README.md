@@ -1,117 +1,234 @@
 # Assistente Financeiro Horizonte
 
-# Especificação: Assistente Financeiro [assistente-financeiro-mcp] (Etapa 1)
+Um assistente financeiro conversacional desenvolvido como projeto de estudo para o desafio da DIO, utilizando o Lovable e dados fictícios do ambiente Sandbox da Plaid.
 
-## Objetivo
-Web app em formato de chat, dentro do app do banco fictício [NOME DO BANCO],
-que responde em português simples perguntas sobre a conta do cliente.
-Dados fictícios do sandbox da Plaid, embutidos no app.
+O projeto simula um assistente integrado ao aplicativo de um banco fictício, permitindo que o cliente consulte informações financeiras por meio de perguntas em linguagem natural.
 
-## Contexto
-- Projeto de estudo (desafio DIO). Não é um banco real.
-- Dados: API sandbox da Plaid (perfil de teste "user_yuppie"), convertidos
-  para o JSON no fim desta especificação.
-- Explicação do cenário brasileiro: documentação da Pluggy.
-- Etapa 1: tudo local. Nenhuma chave, token, API externa ou login.
+> **Aviso:** Este aplicativo utiliza dados fictícios exclusivamente para fins educacionais. Não representa uma conta bancária real.
 
-## Dados
-- Usar SOMENTE o JSON abaixo, salvo em src/data/dados_chat.json.
-- Gasto = tipo "saida". Entrada = tipo "entrada".
-- Usar "categoria_ajustada" nas respostas, nunca "categoria_original".
+## 1. Objetivo do projeto
 
-## Perguntas que o chat responde
-1. Saldo: atual e disponível, explicando que a diferença vem de
-   transações pendentes (listar as pendentes).
-2. Gasto por categoria: tabela do maior para o menor, com total.
-3. Gasto por mês: tabela por mês, com total.
-4. Maiores gastos: os 5 maiores, com data, descrição e valor.
-5. Entradas: lista e total.
-6. Pendentes: transações com pendente = true.
-7. Resumo do período: período, total de entradas, total de gastos e
-   saldo do período (entradas menos gastos).
-8. Gasto em uma categoria específica (ex.: "quanto gastei com comida?").
-9. "Como isso funcionaria no Brasil?": resposta da seção Pluggy abaixo.
-Fora disso, responder com educação o que o assistente sabe fazer e
-sugerir as perguntas acima.
+O objetivo é demonstrar como um assistente financeiro pode ser disponibilizado no ambiente em que o cliente já realiza suas atividades bancárias, facilitando o acesso a informações sobre saldo, entradas, despesas e movimentações.
 
-## Como responder (sem IA externa nesta etapa)
-- Reconhecer a intenção por palavras-chave em português.
-- Calcular tudo a partir do JSON, em funções puras e testáveis.
-- Cada resposta: uma frase curta em linguagem simples, uma tabela quando
-  fizer sentido e a linha de origem (seção abaixo).
+O cenário escolhido foi o de um banco fictício chamado Horizonte. A proposta é permitir que o cliente consulte sua situação financeira por meio de uma interface de chat, sem precisar navegar por diferentes telas ou relatórios.
 
-## Caminho de cada resposta
-Toda resposta termina com "Origem:" e o endpoint de onde o dado veio:
-- saldo e conta → sandbox Plaid, POST /accounts/get
-- transações, categorias, meses, maiores gastos, entradas e pendentes
-  → sandbox Plaid, POST /transactions/sync
-- explicação do Brasil → documentação da Pluggy
-Ex.: "Origem: sandbox Plaid, /accounts/get (dados fictícios)".
+## 2. Funcionalidades
 
-## Como funcionaria no Brasil (Pluggy)
-Resposta fixa:
-"Um app usa um Connector para se comunicar com uma instituição financeira.
-Com a autorização do cliente, cria um Item, que representa a conexão dele
-com essa instituição. O app pode então consultar dados disponíveis, como
-saldo e transações. O consentimento é necessário porque o cliente precisa
-autorizar o compartilhamento dos dados pelo banco; sem ele, o app não pode
-acessá-los pelo Open Finance."
-Em seguida, os links (abrir em nova aba):
-[COLE AQUI OS LINKS DA PLUGGY QUE VOCÊ CONFERIU]
-E a frase: "Este app usa dados fictícios da Plaid, um laboratório. Em
-produção, o Open Finance brasileiro exige consentimento do cliente e segurança."
+O assistente permite consultar:
 
-## Melhoria: valores em reais
-- Constante COTACAO_USD_BRL = [VALOR], fonte: [ex.: PTAX do Banco Central
-  de DD/MM/AAAA].
-- Todo valor aparece em dólar e em reais: "US$ 500,00 (≈ R$ X)".
-- Rodapé fixo declarando a cotação, a fonte e a data.
+- Saldo atual e disponível da conta.
+- Gastos organizados por categoria.
+- Gastos agrupados por mês.
+- As cinco maiores despesas.
+- Entradas financeiras e seus respectivos valores.
+- Transações pendentes.
+- Resumo financeiro de determinado período.
+- Gastos em uma categoria específica.
+- Explicação sobre como uma integração financeira funcionaria no Brasil utilizando a Pluggy.
 
-## Interface
-- Topo: nome do app e aviso fixo e visível:
-  "Dados fictícios para estudo. Não é uma conta real."
-- Área de chat com mensagens do cliente e do assistente.
-- Botões de sugestão: "Qual é o meu saldo?", "Gastos por categoria",
-  "Gastos por mês", "Maiores gastos", "O que está pendente?",
-  "Como isso funcionaria no Brasil?".
-- Responsivo (bom no celular), com tema claro e escuro.
+As respostas são apresentadas em português simples, com tabelas quando necessário e indicação da origem dos dados.
 
-## Fora de escopo
-Login, backend, chamadas reais à Plaid ou à Pluggy, armazenamento de
-chaves, edição de transações.
+## 3. Tecnologias utilizadas
 
-## Critérios de aceite
-- "Qual é o meu saldo?" → atual US$ 500,00, disponível US$ 479,97, diferença
-  explicada pela pendência do Uber de US$ 20,03; origem /accounts/get.
-- Total de gastos: US$ 8.151,72 (novembro US$ 4.272,67; dezembro US$ 3.879,05).
-- Total de entradas: US$ 15.351,33.
-- Maior gasto: aluguel de US$ 3.200,00, na categoria Moradia.
-- Saldo atual em reais = 500,00 × COTACAO_USD_BRL.
-- Toda resposta mostra a linha "Origem:".
-- O aviso de dados fictícios aparece em todas as telas.
-- Nenhuma chave, token ou identificador no código.
+- **Lovable:** desenvolvimento da interface e publicação do aplicativo.
+- **GitHub:** versionamento e armazenamento do código-fonte.
+- **Plaid Sandbox:** origem dos dados bancários fictícios utilizados no projeto.
+- **Plaid MCP:** ferramenta utilizada durante o processo de consulta e exploração dos recursos da Plaid.
+- **Pluggy MCP:** acesso à documentação técnica da Pluggy durante o desenvolvimento.
+- **JSON:** armazenamento local dos dados utilizados pelo assistente.
 
-## Dados (src/data/dados_chat.json)
+## 4. Origem dos dados e funcionamento
 
-This project was built with [Lovable](https://lovable.dev).
+Os dados financeiros utilizados no aplicativo têm como referência o ambiente Sandbox da Plaid, utilizando o perfil de teste `user_yuppie`.
 
-**Live app**: https://assistente-financeiro-horizonte.lovable.app
+As informações foram organizadas em um arquivo JSON local, localizado em:
 
-## Build with Lovable
+`src/data/dados_chat.json`
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/e240fe25-ad82-42b4-8db9-c505ebd2a4d3).
+Na Etapa 1, o aplicativo não realiza chamadas bancárias em tempo real. As respostas são produzidas a partir dos dados locais, por meio de regras de reconhecimento de palavras-chave e cálculos realizados pelo próprio aplicativo.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+As principais origens utilizadas como referência são:
 
-## Development
+| Informação | Origem |
+|---|---|
+| Contas e saldos | Plaid Sandbox — `/accounts/get` |
+| Transações e despesas | Plaid Sandbox — `/transactions/sync` |
+| Categorias e períodos | Dados locais derivados das transações |
+| Explicação sobre o cenário brasileiro | Documentação da Pluggy |
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+**Importante:** os endpoints representam a origem das informações utilizadas na preparação dos dados. Eles não são consultados diretamente pelo chat durante sua execução.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+## 5. Configuração dos servidores MCP
+
+Durante o desenvolvimento, foram explorados dois servidores MCP, utilizando o Codex como ambiente de trabalho.
+
+### 5.1. Pluggy MCP
+
+A Pluggy foi utilizada como referência para compreender o funcionamento de integrações financeiras no Brasil.
+
+O servidor MCP disponibiliza acesso à documentação técnica, referências da API, exemplos e orientações de integração.
+
+Configuração utilizada como referência:
+
+- Tipo: Streamable HTTP.
+- URL: `https://mcp.pluggy.ai/mcp`.
+- Chave de API: não necessária para consultar a documentação pública.
+
+Documentação oficial: https://docs.pluggy.ai/pt/docs/developer-tools/mcp
+
+### 5.2. Plaid MCP
+
+A Plaid foi utilizada para explorar dados financeiros fictícios e compreender o funcionamento de consultas bancárias por meio de ferramentas MCP.
+
+A configuração utiliza:
+
+- Tipo: STDIO.
+- Ambiente: Sandbox.
+- Gerenciador de execução: `uvx`.
+- Pacote: `mcp-server-plaid`.
+- Credenciais: Client ID e Secret disponibilizados pelo painel de desenvolvedor da Plaid.
+
+As credenciais devem permanecer em configurações locais e variáveis de ambiente, nunca no repositório público.
+
+Documentação oficial: https://plaid.com/docs/sandbox/
+
+### 5.3. Fluxo de funcionamento
+
+O fluxo conceitual do projeto é:
+
+1. A Plaid Sandbox fornece os dados financeiros fictícios.
+2. Os dados são consultados e organizados em formato JSON.
+3. O arquivo JSON é utilizado pelo aplicativo como fonte local.
+4. O cliente envia uma pergunta pelo chat.
+5. O assistente identifica a intenção e executa os cálculos necessários.
+6. A resposta é apresentada em linguagem simples, acompanhada da origem dos dados.
+
+A Pluggy entra como referência para compreender como uma solução equivalente poderia funcionar utilizando instituições financeiras brasileiras e os conceitos de Open Finance.
+
+## 6. Como funcionaria no Brasil?
+
+Em uma implementação real, um aplicativo poderia utilizar a Pluggy para se comunicar com instituições financeiras.
+
+Um Connector permite a comunicação com uma instituição financeira. Com a autorização do cliente, é criado um Item, que representa a conexão com aquela instituição. A partir dessa conexão, o aplicativo pode consultar informações disponíveis, como contas, saldos e transações.
+
+O consentimento do cliente é indispensável para o compartilhamento de seus dados financeiros.
+
+Referências:
+- Pluggy MCP: https://docs.pluggy.ai/pt/docs/developer-tools/mcp
+- Documentação Pluggy: https://docs.pluggy.ai/
+
+Este projeto utiliza dados fictícios da Plaid Sandbox, que funciona como um ambiente de testes. Em produção, o Open Finance brasileiro exige consentimento do cliente e mecanismos adequados de segurança.
+
+## 7. Melhoria implementada: conversão para reais
+
+Uma das melhorias incorporadas ao projeto foi a apresentação dos valores financeiros em duas moedas: dólar americano (USD) e real brasileiro (BRL).
+
+A conversão utiliza uma constante fixa de demonstração:
+
+`COTACAO_USD_BRL = 5.74`
+
+Os valores são apresentados no formato:
+
+`US$ 500,00 (≈ R$ 2.870,00)`
+
+A cotação é fixa e utilizada exclusivamente para fins didáticos. Não representa uma cotação cambial em tempo real.
+
+A taxa utilizada é informada no rodapé do aplicativo, permitindo que o usuário compreenda a referência utilizada nos cálculos.
+
+## 8. Capturas de tela
+
+As imagens abaixo documentam o funcionamento do projeto e as evidências obtidas durante o desenvolvimento.
+
+### 8.1. Configuração e consultas MCP
+
+![Configuração Pluggy](docs/prints/01-pluggy-item.png)
+
+![Consulta Plaid Sandbox](docs/prints/03-plaid-contas.png)
+
+### 8.2. Consultas e análises financeiras
+
+![Gastos por categoria](docs/prints/04A-gastos-categoria.png)
+
+![Gastos por período](docs/prints/04B-gastos-periodo.png)
+
+![Maiores despesas](docs/prints/04C-maiores-despesas.png)
+
+### 8.3. Aplicativo publicado
+
+![Resumo financeiro](docs/prints/05-app-saldo.png)
+
+![Categorias financeiras](docs/prints/06-app-categorias.png)
+
+![Interface do aplicativo](docs/prints/07-app-brasil.png)
+
+## 9. Especificação e desenvolvimento
+
+O projeto foi desenvolvido a partir da especificação proposta no desafio da DIO, utilizando o Lovable para construir a interface conversacional.
+
+Durante o desenvolvimento, foram trabalhados os seguintes pontos:
+
+- Estruturação do chat e da interface financeira.
+- Organização dos dados fictícios em JSON.
+- Implementação das consultas e cálculos financeiros.
+- Apresentação da origem das informações.
+- Conversão dos valores de dólar para real.
+- Ajustes visuais e organização das respostas.
+
+A especificação original utilizada na construção do aplicativo pode ser consultada em `docs/ESPECIFICACAO.md`.
+
+## 10. Como executar localmente
+
+Para executar o projeto em ambiente local, é necessário ter Node.js e npm instalados.
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/CristianIchikawa/assistente-financeiro-horizonte.git
+```
+
+Acesse a pasta:
+
+```bash
+cd assistente-financeiro-horizonte
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie o ambiente de desenvolvimento:
+
+```bash
 npm run dev
 ```
+
+O aplicativo ficará disponível no endereço local informado pelo terminal.
+
+## 11. Escopo e limitações
+
+Esta versão corresponde à Etapa 1 da proposta.
+
+O aplicativo:
+
+- Utiliza dados fictícios armazenados localmente.
+- Não possui autenticação de clientes.
+- Não possui backend financeiro.
+- Não realiza consultas bancárias em tempo real.
+- Não armazena credenciais bancárias.
+- Não realiza movimentações financeiras.
+
+Uma possível evolução seria desenvolver uma Etapa 2 com backend próprio, integração segura com provedores financeiros e gerenciamento de credenciais exclusivamente no servidor.
+
+## 12. Aplicativo publicado
+
+**Acesse o Assistente Financeiro Horizonte:**
+
+https://assistente-financeiro-horizonte.lovable.app
+
+---
+
+**Projeto desenvolvido para fins educacionais — Desafio DIO.**
+
+Desenvolvido com Lovable, Plaid Sandbox e documentação da Pluggy.
